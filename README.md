@@ -42,7 +42,7 @@ write their results as `.rds` files.
 
 ## Reproducing the results
 
-**Validation** (30 cohorts: 3 scenarios × 10 replicates; up to about 2 hours and 8 GB each):
+**Validation** (30 cohorts: 3 scenarios × 10 replicates; up to about 20 minutes and 3 GB each):
 
 ```sh
 for s in biobank family isolate; do
@@ -55,7 +55,7 @@ Rscript scripts/summarise_validation.R results/validation results/tables
 
 The scenario `biobank` is the population cohort of the paper.
 
-**Uniformity** (about 15 minutes):
+**Uniformity** (about 30 minutes):
 
 ```sh
 Rscript scripts/run_uniformity.R results/uniformity
@@ -68,9 +68,9 @@ for cfg in "biobank 1000 5" "biobank 10000 5" "biobank 100000 3" "biobank 100000
            "family 1000 5" "family 10000 5" "family 100000 3" \
            "isolate 1000 5" "isolate 2000 5" "isolate 4000 3"; do
   set -- $cfg
-  Rscript scripts/run_bench.R $1 $2 results/bench $3 third
+  Rscript scripts/run_bench.R $1 $2 results/bench_excl $3 third
 done
-Rscript scripts/summarise_bench.R results/bench results/tables
+Rscript scripts/summarise_bench.R results/bench_excl results/tables
 ```
 
 The run times of the paper were measured on an exclusive compute node (Intel Xeon Gold 6126,
@@ -82,8 +82,26 @@ The run times of the paper were measured on an exclusive compute node (Intel Xeo
 Rscript scripts/make_paper_figures.R figures 600
 ```
 
-Figure 1 uses the synthetic cohort `rkn_example` shipped with RedKinNet; Figures 2 and 3 read
-`results/uniformity` and the run times in `results/`.
+Figure 1 uses the synthetic cohort `rkn_example` shipped with RedKinNet; Figure 2 reads
+`results/uniformity`, and Figure 3 the run times in `results/bench_excl` and
+`results/bench_excl_final`.
+
+## Results and package versions
+
+| Directory | Content | RedKinNet |
+|---|---|---|
+| `results/validation` | One file per cohort | 0.1.0 |
+| `results/tables` | Summary of the validation | 0.1.0 |
+| `results/uniformity` | Frequencies of the maximum sets and tests of uniformity | 0.1.0 |
+| `results/bench_excl` | Run times and memory of every configuration | development version preceding 0.1.0 |
+| `results/bench_excl_final` | Run times of the global steps of the three largest configurations, re-measured with the final memory budget of the dynamic programme; they replace the corresponding rows of `results/bench_excl` | development version preceding 0.1.0 |
+
+The validation and the uniformity tests were run with RedKinNet 0.1.0, R 4.5.3 and igraph 2.3.4.
+The run times were measured with development versions that, for the steps shown in Figure 3,
+run the same code as version 0.1.0. Version 0.1.0 changed the default of `rkn_select_random()`
+to the uniform draw, which the scripts set explicitly, and bounded the run time of the default
+resolution of numeric covariates, which none of these steps uses. Re-running the benchmarks with
+version 0.1.0 is therefore expected to give the same run times up to measurement noise.
 
 ## Licence
 
