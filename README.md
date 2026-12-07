@@ -2,14 +2,16 @@
 
 Scripts that reproduce the analyses of synthetic data in the paper
 
-> Dalena P, Geremia S, Caimo A, Barbati G, d'Adamo AP. RedKinNet: exact, uncertainty-aware and
-> composition-aware selection of unrelated individuals from kinship networks. Preprint, 2026.
+> Dalena P, Geremia S, Caimo A, Barbati G, d'Adamo AP. RedKinNet: exact selection of unrelated
+> individuals from kinship networks, with selection uncertainty and composition targets. Preprint,
+> 2026.
 
 The method is implemented in the R package RedKinNet
 (<https://github.com/PaoloDalena/RedKinNet>, <https://doi.org/10.5281/zenodo.24499855>).
 This repository contains the simulation of the synthetic cohorts, the validation against integer
-programming and exhaustive enumeration, the tests of uniformity, the run-time benchmarks and the
-code of Figures 1–3.
+programming and exhaustive enumeration, the tests of uniformity, the run-time benchmarks, the
+preliminary analysis of the neighbourhood structure of contaminated samples (Discussion) and
+the code of the figures.
 
 The analyses of the INGI-FVG cohort are not included: its genotypes and covariates cannot be
 shared, and access conditions are described by Cocca et al. (2020), *European Journal of Human
@@ -37,7 +39,9 @@ write their results as `.rds` files.
 | `scripts/run_uniformity.R` | Frequencies of the maximum sets of 24 families over 2,000 repeated selections (Figure 2). |
 | `scripts/run_bench.R` | Run time and memory of every function on one synthetic cohort (Figure 3). |
 | `scripts/summarise_bench.R` | Table of median run times. |
-| `scripts/make_paper_figures.R` | Figures 1–3. |
+| `scripts/run_egonet.R` | Contamination check and local clustering coefficient of every sample of one synthetic cohort with planted anomalies, at the third degree. |
+| `scripts/summarise_egonet.R` | Local clustering of contaminated samples, of samples flagged by mistake and of the other samples, by scenario (preliminary analysis in the Discussion). |
+| `scripts/make_paper_figures.R` | Figures 1–3 of the extended version; Figure 2 in one column and Supplementary Figure S1 of the condensed version. |
 | `results/` | Results of the runs reported in the paper. |
 
 ## Reproducing the results
@@ -76,6 +80,18 @@ Rscript scripts/summarise_bench.R results/bench_excl results/tables
 The run times of the paper were measured on an exclusive compute node (Intel Xeon Gold 6126,
 2.6 GHz), one configuration after the other.
 
+**Neighbourhood structure of contaminated samples** (70 new cohorts with seeds different from
+those of the validation; seconds each, a few minutes in all):
+
+```sh
+for r in $(seq 1 50); do Rscript scripts/run_egonet.R biobank $r results/egonet; done
+for r in $(seq 1 10); do Rscript scripts/run_egonet.R family $r results/egonet; done
+for r in $(seq 1 10); do Rscript scripts/run_egonet.R isolate $r results/egonet; done
+Rscript scripts/summarise_egonet.R results/egonet
+```
+
+The values reported for the INGI-FVG cohort are not reproducible from this repository.
+
 **Figures**:
 
 ```sh
@@ -84,7 +100,10 @@ Rscript scripts/make_paper_figures.R figures 600
 
 Figure 1 uses the synthetic cohort `rkn_example` shipped with RedKinNet; Figure 2 reads
 `results/uniformity`, and Figure 3 the run times in `results/bench_excl` and
-`results/bench_excl_final`.
+`results/bench_excl_final`. The script also writes the figures of the condensed version:
+`fig2_uniformity_column.png`, Figure 2 redrawn for one column, and `figS_kinship.png`, the
+distribution of the estimated kinship in `rkn_example` (Supplementary Figure S1); its Figure 1
+is drawn in TikZ in the manuscript.
 
 ## Results and package versions
 
@@ -93,10 +112,12 @@ Figure 1 uses the synthetic cohort `rkn_example` shipped with RedKinNet; Figure 
 | `results/validation` | One file per cohort | 0.1.0 |
 | `results/tables` | Summary of the validation | 0.1.0 |
 | `results/uniformity` | Frequencies of the maximum sets and tests of uniformity | 0.1.0 |
+| `results/egonet` | Contamination flags and local clustering coefficients, one file per cohort | 0.1.0 |
 | `results/bench_excl` | Run times and memory of every configuration | development version preceding 0.1.0 |
 | `results/bench_excl_final` | Run times of the global steps of the three largest configurations, re-measured with the final memory budget of the dynamic programme; they replace the corresponding rows of `results/bench_excl` | development version preceding 0.1.0 |
 
-The validation and the uniformity tests were run with RedKinNet 0.1.0, R 4.5.3 and igraph 2.3.4.
+The validation, the uniformity tests and the neighbourhood analysis were run with RedKinNet 0.1.0,
+R 4.5.3 and igraph 2.3.4.
 The run times were measured with development versions that, for the steps shown in Figure 3,
 run the same code as version 0.1.0. Version 0.1.0 changed the default of `rkn_select_random()`
 to the uniform draw, which the scripts set explicitly, and bounded the run time of the default

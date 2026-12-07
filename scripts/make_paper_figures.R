@@ -1,4 +1,6 @@
-# Figures 1-3 of the paper: Rscript scripts/make_paper_figures.R <output directory> [dpi]
+# Figures of the paper (Figures 1-3 of the extended version; Figure 2 in one column and the kinship
+# histogram of the supplement for the condensed version, whose Figure 1 is drawn in TikZ):
+# Rscript scripts/make_paper_figures.R <output directory> [dpi]
 # Run from the root of the repository, after the uniformity tests and the benchmarks. Latin Modern
 # Roman bold, the OpenType version of the Computer Modern font of the LaTeX template (fonts/).
 suppressPackageStartupMessages({
@@ -77,6 +79,8 @@ f1 <- p1a / (p1b | p1c | p1d) + plot_layout(heights = c(1, 2.2), guides = "colle
         legend.justification = "center", legend.text = element_text(size = 7),
         legend.spacing.x = unit(0.3, "lines"), legend.box.spacing = unit(0.2, "lines"))
 save_png("fig1_overview.png", f1, 7.5, 7.5)
+# Condensed journal version: Figure 1 is drawn in TikZ, and the histogram moves to the supplement.
+save_png("figS_kinship.png", p1a + labs(title = NULL), 7.5, 3)
 
 # Figure 2: frequencies of the maximum sets in repeated selections (2,000 per family).
 h <- readRDS("results/uniformity/uniformity_hits.rds")
@@ -116,6 +120,33 @@ p2b <- ggplot(u, aes(n_sets, never_drawn / n_sets, colour = mode)) +
   labs(x = "Maximum sets of the family", y = "Maximum sets never drawn", title = "(b) All 24 families") +
   base + theme(legend.position = "bottom")
 save_png("fig2_uniformity.png", p2a / p2b + plot_layout(heights = c(1, 1)), 7.5, 6)
+# Condensed journal version: one column (86 mm), the same panels with smaller text and marks,
+# shorter labels and one shared legend.
+small <- theme(text = element_text(size = 7), plot.title = element_text(size = 7.5),
+               strip.text = element_text(size = 6.5), axis.text = element_text(size = 6),
+               legend.text = element_text(size = 6.5), legend.key.size = unit(0.6, "lines"))
+ex$panel_short <- sub(" maximum sets", " sets", ex$panel)
+p2a_c <- ggplot(ex, aes(rank, hits / expected)) +
+  geom_col(data = ex[ex$mode == "Structural rules", ], aes(fill = mode), width = 0.85) +
+  geom_col(data = ex[ex$mode == "Uniform draw", ], aes(fill = mode), width = 0.45) +
+  geom_point(data = ex[ex$mode == "Structural rules" & ex$hits == 0, ], aes(rank, 0), shape = 4, size = 0.8,
+             colour = methods[["Structural rules"]]) +
+  geom_hline(yintercept = 1, linetype = 2, colour = "grey30") +
+  facet_wrap(~ panel_short, scales = "free_x") +
+  scale_fill_manual(values = methods, breaks = names(methods), name = NULL) +
+  scale_x_continuous(breaks = NULL) +
+  labs(x = "Maximum sets, by frequency under the structural rules", y = "Frequency / expected",
+       title = "(a) Two families") + base + small
+p2b_c <- ggplot(u, aes(n_sets, never_drawn / n_sets, colour = mode)) +
+  geom_line(aes(group = family), colour = "grey80") +
+  geom_point(size = 1.1, show.legend = FALSE) +
+  facet_wrap(~ scenario) +
+  scale_colour_manual(values = methods, breaks = names(methods), name = NULL) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  labs(x = "Maximum sets of the family", y = "Never drawn", title = "(b) All 24 families") + base + small
+f2c <- p2a_c / p2b_c + plot_layout(heights = c(1, 1), guides = "collect") &
+  theme(legend.position = "bottom", legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(0.1, "lines"))
+save_png("fig2_uniformity_column.png", f2c, 3.4, 3.6)
 
 # Figure 3: run times on an exclusive node; the global steps re-measured with the final memory
 # budget (results/bench_excl_final) replace the earlier ones.
