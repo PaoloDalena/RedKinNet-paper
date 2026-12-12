@@ -9,9 +9,9 @@ Scripts that reproduce the analyses of synthetic data in the paper
 The method is implemented in the R package RedKinNet
 (<https://github.com/PaoloDalena/RedKinNet>, <https://doi.org/10.5281/zenodo.24499855>).
 This repository contains the simulation of the synthetic cohorts, the validation against integer
-programming and exhaustive enumeration, the tests of uniformity, the run-time benchmarks, the
-preliminary analysis of the neighbourhood structure of contaminated samples (Discussion) and
-the code of the figures.
+programming and exhaustive enumeration, the tests of uniformity, the run-time benchmarks, a
+preliminary analysis of the neighbourhood structure of contaminated samples, which motivates an
+extension proposed in the Discussion, and the code of the figures.
 
 The analyses of the INGI-FVG cohort are not included in this repository. The INGI-FVG cohort is
 described by Cocca et al. (2020), *European Journal of Human Genetics* 28, 435–444,
@@ -41,11 +41,11 @@ write their results as `.rds` files.
 | `scripts/run_validation.R` | Validation of one synthetic cohort at the three thresholds. |
 | `scripts/summarise_validation.R` | Tables of the validation, by scenario and threshold. |
 | `scripts/run_uniformity.R` | Frequencies of the maximum sets of 24 families over 2,000 repeated selections (Figure 2). |
-| `scripts/run_bench.R` | Run time and memory of every function on one synthetic cohort (Figure 3). |
+| `scripts/run_bench.R` | Run time and memory of every function on one synthetic cohort (Supplementary Figure S3). |
 | `scripts/summarise_bench.R` | Table of median run times. |
 | `scripts/run_egonet.R` | Contamination check and local clustering coefficient of every sample of one synthetic cohort with planted anomalies, at the third degree. |
-| `scripts/summarise_egonet.R` | Local clustering of contaminated samples, of samples flagged by mistake and of the other samples, by scenario (preliminary analysis in the Discussion). |
-| `scripts/make_paper_figures.R` | Figures 1–3 of the extended version; Figure 2 in one column and Supplementary Figure S1 of the condensed version. |
+| `scripts/summarise_egonet.R` | Local clustering of contaminated samples, of samples flagged by mistake and of the other samples, by scenario (preliminary analysis behind an extension proposed in the Discussion). |
+| `scripts/make_paper_figures.R` | Figure 2 and Supplementary Figures S1 and S3. |
 | `results/` | Results of the runs reported in the paper. |
 
 ## Reproducing the results
@@ -102,12 +102,12 @@ The values reported for the INGI-FVG cohort are not reproducible from this repos
 Rscript scripts/make_paper_figures.R figures 600
 ```
 
-Figure 1 uses the synthetic cohort `rkn_example` shipped with RedKinNet; Figure 2 reads
-`results/uniformity`, and Figure 3 the run times in `results/bench_excl` and
-`results/bench_excl_final`. The script also writes the figures of the condensed version:
-`fig2_uniformity_column.png`, Figure 2 redrawn for one column, and `figS_kinship.png`, the
-distribution of the estimated kinship in `rkn_example` (Supplementary Figure S1); its Figure 1
-is drawn in TikZ in the manuscript.
+Figure 2 (`fig2_uniformity_column.png`) reads `results/uniformity`; Supplementary Figure S1
+(`figS_kinship.png`) shows the distribution of the estimated kinship in the synthetic cohort
+`rkn_example` shipped with RedKinNet; Supplementary Figure S3 (`fig3_scaling.png`) reads the run
+times in `results/bench_excl` and `results/bench_excl_final`. Figure 1 is drawn in TikZ in the
+manuscript. The script also writes `fig1_overview.png` and `fig2_uniformity.png`, the
+corresponding figures of a longer version of the manuscript.
 
 ## Results and package versions
 
