@@ -16,9 +16,9 @@ extension proposed in the Discussion, and the code of the figures.
 The analyses of the INGI-FVG cohort are not included in this repository. The INGI-FVG cohort is
 described by Cocca et al. (2020), *European Journal of Human Genetics* 28, 435–444,
 <https://doi.org/10.1038/s41431-019-0551-x>; the study was approved by the Ethics Committee of
-the IRCCS Burlo Garofolo, and all participants gave written informed consent. The individual
-genotypes, kinship estimates and covariates analysed in the paper cannot be shared publicly to
-protect the privacy of the participants; they are available from the corresponding author on
+the IRCCS Burlo Garofolo, and all participants gave written informed consent. The kinship
+estimates and covariates analysed in the paper cannot be shared publicly to protect the privacy
+of the participants; they are available from the corresponding author on
 reasonable request, subject to approval by the IRCCS Burlo Garofolo.
 
 ## Requirements
