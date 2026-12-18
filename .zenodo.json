@@ -1,0 +1,28 @@
+{
+  "title": "RedKinNet-paper: scripts that reproduce the analyses of synthetic data in the RedKinNet paper",
+  "description": "Scripts and results that reproduce the analyses of synthetic data in the paper \"RedKinNet: exact selection of unrelated individuals from kinship networks, with selection uncertainty and composition targets\": simulation of the synthetic cohorts, validation against integer programming and exhaustive enumeration, tests of uniformity, run-time benchmarks, a preliminary analysis of the neighbourhood structure of contaminated samples, and the code of the figures. The analyses of the INGI-FVG cohort are not included. The method is implemented in the R package RedKinNet (https://CRAN.R-project.org/package=RedKinNet).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Dalena, Paolo",
+      "affiliation": "University of Trieste; Institute for Maternal and Child Health IRCCS Burlo Garofolo, Trieste, Italy",
+      "orcid": "0000-0003-2920-9572"
+    }
+  ],
+  "keywords": [
+    "kinship",
+    "unrelated individuals",
+    "maximum independent set",
+    "genetic isolates",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24499855",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

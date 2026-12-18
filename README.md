@@ -6,8 +6,8 @@ Scripts that reproduce the analyses of synthetic data in the paper
 > individuals from kinship networks, with selection uncertainty and composition targets. Preprint,
 > 2026.
 
-The method is implemented in the R package RedKinNet
-(<https://github.com/PaoloDalena/RedKinNet>, <https://doi.org/10.5281/zenodo.24499855>).
+The method is implemented in the R package RedKinNet (<https://CRAN.R-project.org/package=RedKinNet>,
+<https://github.com/PaoloDalena/RedKinNet>, <https://doi.org/10.5281/zenodo.24499855>).
 This repository contains the simulation of the synthetic cohorts, the validation against integer
 programming and exhaustive enumeration, the tests of uniformity, the run-time benchmarks, a
 preliminary analysis of the neighbourhood structure of contaminated samples, which motivates an
@@ -24,7 +24,9 @@ reasonable request, subject to approval by the IRCCS Burlo Garofolo.
 ## Requirements
 
 - R (≥ 4.5).
-- RedKinNet 0.1.0: `remotes::install_github("PaoloDalena/RedKinNet@v0.1.0")`.
+- RedKinNet 0.1.0, from CRAN (`remotes::install_version("RedKinNet", version = "0.1.0")`, or
+  `install.packages("RedKinNet")` while 0.1.0 is the current version) or from GitHub
+  (`remotes::install_github("PaoloDalena/RedKinNet@v0.1.0")`).
 - igraph and lpSolve (simulation and validation); ggplot2, patchwork, scales, ragg and
   systemfonts (figures).
 - For the figures, the Latin Modern Roman fonts (see [fonts/README.md](fonts/README.md)).
